@@ -1,0 +1,2214 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Growthnex — Building the Future of Business Growth</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#0064E0',
+                            blueHover: '#0051B5',
+                            dark: '#1C2B33',
+                            charcoal: '#111827',
+                            surface: '#F2F4F7',
+                            cardGray: '#F5F6F7',
+                            muted: '#65676B',
+                        }
+                    },
+                    borderRadius: {
+                        '2xl': '1rem',
+                        '3xl': '1.5rem',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom base styles & smooth animations */
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #FFFFFF;
+            color: #1C2B33;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        /* Hero slide transitions */
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.9s ease;
+            z-index: 0;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 1;
+        }
+
+        .hero-slide .hero-bg {
+            transform: scale(1.04);
+            transition: transform 7s ease-out;
+        }
+
+        .hero-slide.active .hero-bg {
+            transform: scale(1);
+        }
+
+        /* Showcase slide transitions */
+        .showcase-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            pointer-events: none;
+        }
+
+        .showcase-slide.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Modal animation */
+        .modal-backdrop {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+
+        .modal-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-panel {
+            transform: translateY(16px) scale(0.98);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .modal-backdrop.open .modal-panel {
+            transform: translateY(0) scale(1);
+        }
+
+        /* Subtle circular arrow hover shift */
+        .arrow-link:hover .arrow-circle {
+            background-color: #1C2B33;
+            color: #FFFFFF;
+            border-color: #1C2B33;
+        }
+        .arrow-link:hover .arrow-icon {
+            transform: translateX(2px);
+        }
+
+        /* Hide scrollbar on filter pills */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-white text-[#1C2B33] selection:bg-[#0064E0]/15 selection:text-[#0064E0]">
+
+    <!-- =================================================================
+         1. STICKY TOP NAVIGATION BAR
+    ================================================================== -->
+<header id="navbar" class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-gray-100 transition-shadow duration-300">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between">
+            <!-- Left: Brand Logo + Primary Nav -->
+            <div class="flex items-center gap-8 lg:gap-10">
+                <a href="#" class="flex items-center gap-2.5 focus:outline-none group" aria-label="GrowthNex Home">
+                    <!-- Coded GrowthNex Square Mark (G + Upward Growth Arrow) -->
+                    <svg class="w-8 h-8 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Rounded Blue Container -->
+                        <rect width="100" height="100" rx="22" fill="#0047FF"/>
+                        
+                        <!-- Upper G Curve + Top Right Arrow Head -->
+                        <path d="M51 22C31.5 22 18 35.5 18 51C18 66.5 31.5 80 51 80H58V67H50C38.5 67 31 59.8 31 51C31 42.2 38.5 35 50 35H62L55 43H66L78 29V42H69.5L78 29V22H51Z" fill="white" fill-opacity="0"/>
+                        
+                        <!-- Outer White G Arch (Left + Bottom) -->
+                        <path d="M64 21H46C28.8792 21 15 34.8792 15 52C15 69.1208 28.8792 83 46 83H56L67 69H46C36.6112 69 29 61.3888 29 52C29 42.6112 36.6112 35 46 35H58.5L64 21Z" fill="#FFFFFF"/>
+                        
+                        <!-- Top-Right Upward Arrow Tip & Neck -->
+                        <path d="M68 21H79V38L72.5 31.5L62.5 43H51.5L66 26.5L61 21H68Z" fill="#FFFFFF"/>
+                        
+                        <!-- Light Blue Diagonal Growth Connector (Fold/Ribbon Accent) -->
+                        <path d="M44 83H58L71 66.5V56H59L44 83Z" fill="#93B5FF"/>
+                        
+                        <!-- White Right Stem & Horizontal Crossbar of G -->
+                        <path d="M55 49H81V83H70V60H44L55 49Z" fill="#FFFFFF"/>
+                    </svg>
+                    
+                    <!-- Two-Tone Bold Wordmark -->
+                    <span class="text-[22px] font-extrabold tracking-[-0.03em] leading-none">
+                        <span class="text-[#030816]">Growth</span><span class="text-[#0047FF]">Nex</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Nav Links -->
+                <nav class="hidden md:flex items-center gap-6 lg:gap-7" aria-label="Primary">
+                    <a href="#platforms" class="text-[14px] font-medium text-[#1C2B33] hover:text-[#0064E0] transition-colors">Solutions</a>
+                    <a href="#platforms" class="text-[14px] font-medium text-[#1C2B33] hover:text-[#0064E0] transition-colors">Platforms</a>
+                    <a href="#actions" class="text-[14px] font-medium text-[#1C2B33] hover:text-[#0064E0] transition-colors">AI &amp; Data</a>
+                    <a href="#blog" class="text-[14px] font-medium text-[#1C2B33] hover:text-[#0064E0] transition-colors">Blog</a>
+                    <a href="#career" class="text-[14px] font-medium text-[#1C2B33] hover:text-[#0064E0] transition-colors">Career</a>
+                </nav>
+            </div>
+
+            <!-- Right: Secondary Links & Icons -->
+            <div class="flex items-center gap-4 sm:gap-6">
+                <a href="#platforms" class="hidden lg:inline-block text-[14px] font-medium text-[#1C2B33] hover:text-[#0064E0] transition-colors">Explore Growthnex</a>
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=team@thegrowthnex.com&su=Support%20Request%20-%20GrowthNex" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-block text-[14px] font-medium text-[#1C2B33] hover:text-[#0064E0] transition-colors">Support</a>
+
+<div class="flex items-center gap-1 sm:gap-2">
+    
+    <!-- Search / Contact Icon Button -->
+                    <button onclick="showToast('Search is available across Growthnex Solutions and Blog.')" class="p-2 rounded-full text-[#1C2B33] hover:bg-[#F2F4F7] transition-colors" aria-label="Search Growthnex">
+                        <svg class="w-[19px] h-[19px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/>
+                        </svg>
+                    </button>
+                    
+                    <!-- Account Icon Button -->
+      <button
+  onclick="document.getElementById('gnx-subscribe').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => document.getElementById('gnxEmailInput').focus(), 500);"
+  class="p-2 rounded-full text-[#1C2B33] hover:bg-[#F2F4F7] transition-colors"
+  aria-label="Account"
+>
+  <svg class="w-[19px] h-[19px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+    <circle cx="12" cy="7" r="4"/>
+  </svg>
+</button>
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-btn" class="md:hidden p-2 rounded-full text-[#1C2B33] hover:bg-[#F2F4F7] transition-colors" aria-label="Toggle Menu" aria-expanded="false">
+                        <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+                        </svg>
+                        <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-6 py-4 space-y-3 shadow-sm">
+            <a href="#platforms" class="block py-2 text-[15px] font-medium text-[#1C2B33] hover:text-[#0064E0]">Solutions</a>
+            <a href="#platforms" class="block py-2 text-[15px] font-medium text-[#1C2B33] hover:text-[#0064E0]">Platforms</a>
+            <a href="#actions" class="block py-2 text-[15px] font-medium text-[#1C2B33] hover:text-[#0064E0]">AI &amp; Data</a>
+            <a href="#career" class="text-[14px] font-medium text-[#1C2B33] hover:text-[#0064E0] transition-colors">Career</a>
+            <a href="#blog" class="block py-2 text-[15px] font-medium text-[#1C2B33] hover:text-[#0064E0]">Blog</a>
+            <div class="pt-2 border-t border-gray-100 flex flex-col gap-2">
+                <a href="#platforms" class="py-1.5 text-[14px] text-[#65676B]">Explore Growthnex</a>
+                <a href="#footer" class="py-1.5 text-[14px] text-[#65676B]">Support</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- =================================================================
+             2. FULL-WIDTH HERO CAROUSEL (approx. 82vh height)
+        ================================================================== -->
+        <section id="hero" class="relative w-full h-[72vh] sm:h-[78vh] lg:h-[82vh] min-h-[500px] max-h-[820px] overflow-hidden bg-[#1C2B33]">
+            <!-- Slide 1 -->
+            <div class="hero-slide active" data-slide="0">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=2000&q=80"
+                     onerror="this.src='https://placehold.co/1920x1080/1C2B33/FFFFFF?text=Growthnex'"
+                     alt="Collaborative team building the future of business growth"
+                     class="hero-bg w-full h-full object-cover object-center">
+                <div class="absolute inset-0 bg-gradient-to-b from-black/30 via-black/35 to-black/50"></div>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-6 sm:px-10">
+                    <h1 class="text-white font-semibold tracking-tight leading-[1.08] text-4xl sm:text-5xl md:text-6xl lg:text-[64px] max-w-4xl drop-shadow-sm">
+                        We're building the future of business growth
+                    </h1>
+                    <a href="#blog" class="mt-8 inline-flex items-center justify-center px-7 py-3 rounded-full bg-[#0064E0] hover:bg-[#0051B5] text-white text-[15px] font-medium transition-all duration-200 shadow-lg hover:shadow-xl hover:-translate-y-0.5">
+                        Our mission
+                    </a>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="hero-slide" data-slide="1">
+                <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=2000&q=80"
+                     onerror="this.src='https://placehold.co/1920x1080/1C2B33/FFFFFF?text=Growthnex+Solutions'"
+                     alt="Modern team working with Growthnex analytics technologies"
+                     class="hero-bg w-full h-full object-cover object-center">
+                <div class="absolute inset-0 bg-gradient-to-b from-black/35 via-black/40 to-black/55"></div>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-6 sm:px-10">
+                    <h1 class="text-white font-semibold tracking-tight leading-[1.08] text-4xl sm:text-5xl md:text-6xl lg:text-[64px] max-w-4xl drop-shadow-sm">
+                        And the technologies that make it possible
+                    </h1>
+                    <a href="#platforms" class="mt-8 inline-flex items-center justify-center px-7 py-3 rounded-full bg-[#0064E0] hover:bg-[#0051B5] text-white text-[15px] font-medium transition-all duration-200 shadow-lg hover:shadow-xl hover:-translate-y-0.5">
+                        Our solutions
+                    </a>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="hero-slide" data-slide="2">
+                <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=2000&q=80"
+                     onerror="this.src='https://placehold.co/1920x1080/1C2B33/FFFFFF?text=AI+at+Growthnex'"
+                     alt="Teams collaborating and scaling with AI innovations"
+                     class="hero-bg w-full h-full object-cover object-center">
+                <div class="absolute inset-0 bg-gradient-to-b from-black/35 via-black/40 to-black/55"></div>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-6 sm:px-10">
+                    <h1 class="text-white font-semibold tracking-tight leading-[1.08] text-4xl sm:text-5xl md:text-6xl lg:text-[64px] max-w-4xl drop-shadow-sm">
+                        Our innovations give teams new ways to scale
+                    </h1>
+                    <a href="#platforms" class="mt-8 inline-flex items-center justify-center px-7 py-3 rounded-full bg-[#0064E0] hover:bg-[#0051B5] text-white text-[15px] font-medium transition-all duration-200 shadow-lg hover:shadow-xl hover:-translate-y-0.5">
+                        AI at Growthnex
+                    </a>
+                </div>
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="hero-slide" data-slide="3">
+                <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=2000&q=80"
+                     onerror="this.src='https://placehold.co/1920x1080/1C2B33/FFFFFF?text=Our+Actions'"
+                     alt="Committed to helping brands grow safely and responsibly"
+                     class="hero-bg w-full h-full object-cover object-center">
+                <div class="absolute inset-0 bg-gradient-to-b from-black/35 via-black/40 to-black/55"></div>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-6 sm:px-10">
+                    <h1 class="text-white font-semibold tracking-tight leading-[1.08] text-4xl sm:text-5xl md:text-6xl lg:text-[64px] max-w-4xl drop-shadow-sm">
+                        Committed to helping brands grow safely and make a positive impact
+                    </h1>
+                    <a href="#actions" class="mt-8 inline-flex items-center justify-center px-7 py-3 rounded-full bg-[#0064E0] hover:bg-[#0051B5] text-white text-[15px] font-medium transition-all duration-200 shadow-lg hover:shadow-xl hover:-translate-y-0.5">
+                        Our actions
+                    </a>
+                </div>
+            </div>
+
+            <!-- Vertical Pagination Dots (Right Edge) -->
+            <div id="hero-dots" class="absolute right-5 sm:right-8 top-1/2 -translate-y-1/2 z-10 flex flex-col gap-3" role="tablist" aria-label="Hero slide pagination">
+                <button class="hero-dot w-2.5 h-2.5 rounded-full bg-white transition-all duration-300 ring-2 ring-white/30" data-index="0" aria-label="Go to slide 1"></button>
+                <button class="hero-dot w-2.5 h-2.5 rounded-full bg-white/45 hover:bg-white/80 transition-all duration-300" data-index="1" aria-label="Go to slide 2"></button>
+                <button class="hero-dot w-2.5 h-2.5 rounded-full bg-white/45 hover:bg-white/80 transition-all duration-300" data-index="2" aria-label="Go to slide 3"></button>
+                <button class="hero-dot w-2.5 h-2.5 rounded-full bg-white/45 hover:bg-white/80 transition-all duration-300" data-index="3" aria-label="Go to slide 4"></button>
+            </div>
+
+            <!-- Bottom-Right Pause/Play Button -->
+            <button id="hero-toggle-btn" class="absolute bottom-6 right-5 sm:right-8 z-10 w-11 h-11 rounded-full bg-black/35 hover:bg-black/55 backdrop-blur-md border border-white/35 flex items-center justify-center text-white transition-all duration-200" aria-label="Pause carousel" title="Pause carousel">
+                <!-- Pause Icon -->
+                <svg id="hero-pause-icon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <rect x="6" y="4" width="4" height="16" rx="1"/>
+                    <rect x="14" y="4" width="4" height="16" rx="1"/>
+                </svg>
+                <!-- Play Icon -->
+                <svg id="hero-play-icon" class="w-4 h-4 hidden ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+            </button>
+        </section>
+
+        <!-- =================================================================
+             3. INTERACTIVE BLOG SECTION ("Catch up on the latest news")
+        ================================================================== -->
+        <section id="blog" class="py-20 sm:py-24 lg:py-28 px-4 sm:px-6 lg:px-10 max-w-[1280px] mx-auto">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto">
+                <p class="text-[13px] font-semibold uppercase tracking-widest text-[#0064E0] mb-3">Growthnex Blog</p>
+                <h2 class="text-3xl sm:text-4xl lg:text-[44px] font-semibold tracking-tight text-[#1C2B33] leading-tight">
+                    Catch up on the latest news
+                </h2>
+                <button id="blog-expand-btn" class="mt-7 inline-flex items-center justify-center px-6 py-2.5 rounded-full border border-gray-300 hover:border-[#1C2B33] text-[#1C2B33] text-[14px] font-medium transition-all duration-200 hover:bg-gray-50">
+                    See more at Blog
+                </button>
+            </div>
+
+            <!-- Category Filter Pills (Visible when expanded) -->
+            <div id="blog-filters" class="hidden mt-10 flex items-center justify-center gap-2 sm:gap-2.5 overflow-x-auto no-scrollbar pb-2">
+                <button class="filter-pill active px-4 py-1.5 rounded-full text-[13px] font-medium bg-[#1C2B33] text-white transition-colors whitespace-nowrap" data-category="All">All</button>
+                <button class="filter-pill px-4 py-1.5 rounded-full text-[13px] font-medium bg-[#F2F4F7] text-[#1C2B33] hover:bg-gray-200 transition-colors whitespace-nowrap" data-category="Growth">Growth</button>
+                <button class="filter-pill px-4 py-1.5 rounded-full text-[13px] font-medium bg-[#F2F4F7] text-[#1C2B33] hover:bg-gray-200 transition-colors whitespace-nowrap" data-category="AI & Tech">AI &amp; Tech</button>
+                <button class="filter-pill px-4 py-1.5 rounded-full text-[13px] font-medium bg-[#F2F4F7] text-[#1C2B33] hover:bg-gray-200 transition-colors whitespace-nowrap" data-category="Strategy">Strategy</button>
+                <button class="filter-pill px-4 py-1.5 rounded-full text-[13px] font-medium bg-[#F2F4F7] text-[#1C2B33] hover:bg-gray-200 transition-colors whitespace-nowrap" data-category="Sustainability">Sustainability</button>
+            </div>
+
+            <!-- 3-Column Blog Grid -->
+            <div id="blog-grid" class="mt-12 sm:mt-14 grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+                <!-- Populated dynamically by JavaScript -->
+            </div>
+        </section>
+
+        <!-- =================================================================
+             4. FEATURED SOLUTIONS / PRODUCT SHOWCASE
+        ================================================================== -->
+        <section id="platforms" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-10 max-w-[1280px] mx-auto">
+            <div class="text-center max-w-3xl mx-auto">
+                <h2 class="text-3xl sm:text-4xl lg:text-[48px] font-semibold tracking-tight text-[#1C2B33] leading-[1.12]">
+                    Grow in new ways with our platforms
+                </h2>
+                <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-7">
+                    <a href="#actions" class="inline-flex items-center justify-center px-7 py-3 rounded-full bg-[#0064E0] hover:bg-[#0051B5] text-white text-[15px] font-medium transition-all duration-200 shadow-sm hover:shadow-md">
+                        Explore our technologies
+                    </a>
+                    <a href="#footer" class="arrow-link inline-flex items-center gap-2.5 text-[15px] font-medium text-[#1C2B33] hover:text-[#0064E0] transition-colors">
+                        <span class="arrow-circle w-6 h-6 rounded-full border border-gray-300 flex items-center justify-center transition-colors duration-200">
+                            <svg class="arrow-icon w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                            </svg>
+                        </span>
+                        Go to Help Centre
+                    </a>
+                </div>
+            </div>
+
+            <!-- Large Rounded Visual Showcase Container -->
+            <div class="mt-12 sm:mt-16 relative w-full aspect-[16/9] lg:aspect-[21/9] rounded-[24px] overflow-hidden bg-[#1C2B33] shadow-sm">
+                <!-- Showcase Slide 1 -->
+                <div class="showcase-slide active" data-showcase="0">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1800&q=80"
+                         onerror="this.src='https://placehold.co/1600x700/1C2B33/FFFFFF?text=Growthnex+Analytics'"
+                         alt="Growthnex unified analytics dashboard"
+                         class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent flex items-end p-6 sm:p-10">
+                        <div class="max-w-xl text-white">
+                            <span class="text-[12px] font-semibold uppercase tracking-widest text-blue-300">Growthnex Analytics</span>
+                            <h3 class="mt-1 text-xl sm:text-2xl font-semibold">Real-time intelligence that turns data into decisive action</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Showcase Slide 2 -->
+                <div class="showcase-slide" data-showcase="1">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1800&q=80"
+                         onerror="this.src='https://placehold.co/1600x700/1C2B33/FFFFFF?text=Growthnex+AI+Suite'"
+                         alt="Team strategizing with Growthnex AI Suite"
+                         class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent flex items-end p-6 sm:p-10">
+                        <div class="max-w-xl text-white">
+                            <span class="text-[12px] font-semibold uppercase tracking-widest text-blue-300">Growthnex AI Suite</span>
+                            <h3 class="mt-1 text-xl sm:text-2xl font-semibold">Automate complex workflows and personalize customer journeys at scale</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Showcase Slide 3 -->
+                <div class="showcase-slide" data-showcase="2">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1800&q=80"
+                         onerror="this.src='https://placehold.co/1600x700/1C2B33/FFFFFF?text=Growthnex+Cloud'"
+                         alt="Modern workspace powered by Growthnex Cloud"
+                         class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent flex items-end p-6 sm:p-10">
+                        <div class="max-w-xl text-white">
+                            <span class="text-[12px] font-semibold uppercase tracking-widest text-blue-300">Growthnex Cloud</span>
+                            <h3 class="mt-1 text-xl sm:text-2xl font-semibold">Enterprise-grade infrastructure engineered for speed and global trust</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom-Right Interactive Toggle/Pause Button -->
+                <button id="showcase-toggle-btn" class="absolute bottom-5 right-5 z-10 w-11 h-11 rounded-full bg-black/45 hover:bg-black/65 backdrop-blur-md border border-white/30 flex items-center justify-center text-white transition-all duration-200" aria-label="Pause showcase" title="Pause showcase">
+                    <svg id="showcase-pause-icon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                        <rect x="6" y="4" width="4" height="16" rx="1"/>
+                        <rect x="14" y="4" width="4" height="16" rx="1"/>
+                    </svg>
+                    <svg id="showcase-play-icon" class="w-4 h-4 hidden ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                </button>
+            </div>
+        </section>
+        
+        <!-- GrowthNex Infrastructure Pricing Section (Light Theme) -->
+<section class="gnx-pricing-section" id="pricing">
+  <div class="gnx-pricing-container">
+    <header class="gnx-pricing-header">
+      <span class="gnx-eyebrow">GROWTHNEX PLANS</span>
+      <h2>Choose your GrowthNex Infrastructure Plan</h2>
+      <p>Enterprise-grade web architecture, paid demand generation, and growth operations—built to scale your brand.</p>
+    </header>
+
+    <div class="gnx-pricing-grid">
+      <!-- Card 1: 1 Month -->
+      <article class="gnx-card">
+  <div class="gnx-card-body">
+    <div class="gnx-plan-title">
+      <span class="gnx-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      </span>
+      <h3>Flexible (1 Month)</h3>
+    </div>
+    <p class="gnx-plan-desc">For businesses testing the GrowthNex ecosystem with zero long-term lock-in.</p>
+
+    <div class="gnx-price-meta">
+      <span class="gnx-old-price">₹249.00/day</span>
+      <span class="gnx-badge">Save 20%</span>
+    </div>
+    <div class="gnx-price">
+      <span class="gnx-currency">₹</span>199.00<span class="gnx-period">/day</span>
+    </div>
+    <p class="gnx-billing-note">Billed <strong>₹5,999</strong> today</p>
+
+    <a href="https://forms.gle/wJaThHgwzXbGJc7cA" target="_blank" rel="noopener noreferrer" class="gnx-btn">Get started</a>
+    <p class="gnx-renewal-note">₹5,999/mo when you renew.<br>*Price applies on a 1-month term.</p>
+
+    <hr class="gnx-divider">
+
+    <ul class="gnx-features">
+      <li>Managed Web &amp; Storefront Architecture</li>
+      <li>Up to 10 Meta Ad Deployments / mo</li>
+      <li>Social Media Brand &amp; Catalog Sync</li>
+      <li>Monthly Performance Telemetry &amp; Support</li>
+    </ul>
+  </div>
+</article>
+      <!-- Card 2: 2 Months (Most Popular) -->
+      <article class="gnx-card gnx-card-popular">
+        <div class="gnx-popular-banner">MOST POPULAR</div>
+        <div class="gnx-card-body">
+          <div class="gnx-plan-title">
+            <span class="gnx-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </span>
+            <h3>Growth Standard (2 Months)</h3>
+          </div>
+          <p class="gnx-plan-desc">For growing brands ready to build steady demand and predictable conversion flow.</p>
+
+          <div class="gnx-price-meta">
+            <span class="gnx-old-price">₹249.00/day</span>
+            <span class="gnx-badge gnx-badge-popular">Save 32%</span>
+          </div>
+          <div class="gnx-price">
+            <span class="gnx-currency">₹</span>169.00<span class="gnx-period">/day</span>
+          </div>
+          <p class="gnx-billing-note">Billed <strong>₹9,999</strong> today (₹4,999/mo)</p>
+
+          <a href="https://forms.gle/wJaThHgwzXbGJc7cA" target="_blank" rel="noopener noreferrer" class="gnx-btn gnx-btn-popular">Get started</a>
+          <p class="gnx-renewal-note">₹5,999/mo when you renew.<br>*Price applies on a 2-month term.</p>
+
+          <hr class="gnx-divider">
+
+          <ul class="gnx-features">
+            <li>Managed Web &amp; Storefront Architecture</li>
+            <li>Up to 10 Meta Ad Deployments / mo</li>
+            <li>Social Media Brand &amp; Catalog Sync</li>
+            <li>Monthly Performance Telemetry &amp; Support</li>
+            <li>Priority WhatsApp Lead Routing</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Card 3: 3 Months -->
+      <article class="gnx-card">
+  <div class="gnx-card-body">
+    <div class="gnx-plan-title">
+      <span class="gnx-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </span>
+      <h3>Scale Lock (3 Months)</h3>
+    </div>
+    <p class="gnx-plan-desc">For serious businesses committing to 90-day compounding infrastructure growth.</p>
+
+    <div class="gnx-price-meta">
+      <span class="gnx-old-price">₹249.00/day</span>
+      <span class="gnx-badge">Save 40%</span>
+    </div>
+    <div class="gnx-price">
+      <span class="gnx-currency">₹</span>149.00<span class="gnx-period">/day</span>
+    </div>
+    <p class="gnx-billing-note">Billed <strong>₹13,499</strong> today (₹4,499/mo)</p>
+
+    <a href="https://forms.gle/wJaThHgwzXbGJc7cA" target="_blank" rel="noopener noreferrer" class="gnx-btn">Get started</a>
+    <p class="gnx-renewal-note">₹5,999/mo when you renew.<br>*Price applies on a 3-month term.</p>
+
+    <hr class="gnx-divider">
+
+    <ul class="gnx-features">
+      <li>Managed Web &amp; Storefront Architecture</li>
+      <li>Up to 10 Meta Ad Deployments / mo</li>
+      <li>Social Media Brand &amp; Catalog Sync</li>
+      <li>Monthly Performance Telemetry &amp; Support</li>
+      <li>Priority WhatsApp Lead Routing</li>
+      <li>Quarterly Conversion Audit</li>
+    </ul>
+  </div>
+</article>
+    </div>
+
+    <p class="gnx-footnote">
+      All prices exclude applicable GST. Meta ad spend is billed directly to your business Meta Ad Account.
+    </p>
+  </div>
+</section>
+
+<!-- GrowthNex Subscribe Section (Single Block: HTML + CSS + JS) -->
+<section class="gnx-subscribe-section" id="gnx-subscribe">
+  <div class="gnx-subscribe-container">
+    <form class="gnx-subscribe-form" id="gnxSubscribeForm" autocomplete="on">
+      <label for="gnxEmailInput" class="gnx-subscribe-label">SUBSCRIBE</label>
+      <div class="gnx-input-group">
+        <input
+          type="email"
+          id="gnxEmailInput"
+          name="email"
+          class="gnx-subscribe-input"
+          placeholder="Email Address"
+          required
+        />
+        <button type="submit" class="gnx-subscribe-btn" id="gnxSubscribeBtn">
+          SIGN UP
+        </button>
+      </div>
+    </form>
+    <p class="gnx-subscribe-subtext" id="gnxSubscribeMsg">
+      Growth playbooks, platform updates and verified opportunities straight to your inbox.
+    </p>
+  </div>
+</section>
+
+<style>
+  .gnx-subscribe-section {
+    width: 100%;
+    background-color: #ffffff;
+    border-top: 1px solid #e5e7eb;
+    padding: 40px 20px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    box-sizing: border-box;
+  }
+
+  .gnx-subscribe-container {
+    max-width: 780px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .gnx-subscribe-form {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .gnx-subscribe-label {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: #0b1220;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .gnx-input-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    max-width: 560px;
+    min-width: 260px;
+  }
+
+  .gnx-subscribe-input {
+    flex: 1;
+    height: 48px;
+    padding: 0 18px;
+    font-size: 15px;
+    color: #111827;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    box-sizing: border-box;
+  }
+
+  .gnx-subscribe-input::placeholder {
+    color: #64748b;
+  }
+
+  .gnx-subscribe-input:focus {
+    border-color: #0064e0;
+    box-shadow: 0 0 0 3px rgba(0, 100, 224, 0.14);
+  }
+
+  .gnx-subscribe-btn {
+    height: 48px;
+    padding: 0 28px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #ffffff;
+    background-color: #0064e0;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+  }
+
+  .gnx-subscribe-btn:hover {
+    background-color: #0052b8;
+  }
+
+  .gnx-subscribe-btn:active {
+    transform: scale(0.98);
+  }
+
+  .gnx-subscribe-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+
+  .gnx-subscribe-subtext {
+    margin: 14px 0 0 0;
+    font-size: 14px;
+    color: #475569;
+    line-height: 1.5;
+  }
+
+  .gnx-subscribe-subtext.success {
+    color: #0f766e;
+    font-weight: 600;
+  }
+
+  .gnx-subscribe-subtext.error {
+    color: #b91c1c;
+    font-weight: 500;
+  }
+
+  @media (max-width: 600px) {
+    .gnx-subscribe-form {
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .gnx-input-group {
+      width: 100%;
+      flex-direction: column;
+      max-width: 100%;
+    }
+
+    .gnx-subscribe-input,
+    .gnx-subscribe-btn {
+      width: 100%;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    const form = document.getElementById("gnxSubscribeForm");
+    const emailInput = document.getElementById("gnxEmailInput");
+    const submitBtn = document.getElementById("gnxSubscribeBtn");
+    const messageEl = document.getElementById("gnxSubscribeMsg");
+
+    // Optional: replace with your Formspree / Web3Forms / PHP endpoint URL
+    const ENDPOINT_URL = "";
+
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const email = emailInput.value.trim();
+
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        messageEl.textContent = "Please enter a valid email address.";
+        messageEl.className = "gnx-subscribe-subtext error";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "SAVING...";
+
+      try {
+        if (ENDPOINT_URL) {
+          const res = await fetch(ENDPOINT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({ email: email, source: "thegrowthnex.com" })
+          });
+          if (!res.ok) throw new Error("Request failed");
+        }
+
+        // Local fallback so the UI works immediately during testing
+        messageEl.textContent = "You're subscribed. We'll send GrowthNex updates to " + email + ".";
+        messageEl.className = "gnx-subscribe-subtext success";
+        emailInput.value = "";
+      } catch (err) {
+        messageEl.textContent = "Could not save your email right now. Please try again.";
+        messageEl.className = "gnx-subscribe-subtext error";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "SIGN UP";
+      }
+    });
+  })();
+</script>
+
+<style>
+  .gnx-pricing-section {
+    background-color: #ffffff;
+    color: #1c2b33;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    padding: 80px 20px;
+  }
+
+  .gnx-pricing-container {
+    max-width: 1140px;
+    margin: 0 auto;
+  }
+
+  .gnx-pricing-header {
+    text-align: center;
+    margin-bottom: 52px;
+  }
+
+  .gnx-eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #0064e0;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+
+  .gnx-pricing-header h2 {
+    font-size: clamp(1.85rem, 3vw, 2.5rem);
+    font-weight: 700;
+    margin: 0 0 12px;
+    letter-spacing: -0.025em;
+    color: #1c2b33;
+  }
+
+  .gnx-pricing-header p {
+    font-size: 1.02rem;
+    color: #54656f;
+    max-width: 620px;
+    margin: 0 auto;
+    line-height: 1.55;
+  }
+
+  .gnx-pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .gnx-card {
+    background-color: #f8f9fa;
+    border: 1px solid #e4e6eb;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .gnx-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(28, 43, 51, 0.08);
+    border-color: #cbd2d9;
+  }
+
+  .gnx-card-popular {
+    background-color: #ffffff;
+    border: 2px solid #0064e0;
+    box-shadow: 0 16px 40px rgba(0, 100, 224, 0.12);
+  }
+
+  .gnx-card-popular:hover {
+    border-color: #0055c2;
+    box-shadow: 0 20px 46px rgba(0, 100, 224, 0.16);
+  }
+
+  .gnx-popular-banner {
+    background-color: #0064e0;
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 0.08em;
+    padding: 8px 12px;
+  }
+
+  .gnx-card-body {
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .gnx-card:not(.gnx-card-popular) .gnx-card-body {
+    padding-top: 40px;
+  }
+
+  .gnx-plan-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .gnx-icon {
+    color: #0064e0;
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .gnx-plan-title h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 0;
+    color: #1c2b33;
+  }
+
+  .gnx-plan-desc {
+    font-size: 0.9rem;
+    color: #54656f;
+    line-height: 1.5;
+    margin: 0 0 24px;
+    min-height: 44px;
+  }
+
+  .gnx-price-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .gnx-old-price {
+    font-size: 0.85rem;
+    color: #7b8a97;
+    text-decoration: line-through;
+  }
+
+  .gnx-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background-color: #e4e6eb;
+    color: #344054;
+  }
+
+  .gnx-badge-popular {
+    background-color: #e7f0ff;
+    color: #0064e0;
+  }
+
+  .gnx-price {
+    font-size: 2.35rem;
+    font-weight: 800;
+    color: #1c2b33;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    margin-bottom: 6px;
+  }
+
+  .gnx-currency {
+    font-size: 1.35rem;
+    font-weight: 700;
+    vertical-align: top;
+    margin-right: 2px;
+    display: inline-block;
+    margin-top: 6px;
+  }
+
+  .gnx-period {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #54656f;
+    margin-left: 2px;
+  }
+
+  .gnx-billing-note {
+    font-size: 0.86rem;
+    color: #4e5d6c;
+    margin: 0 0 22px;
+  }
+
+  .gnx-billing-note strong {
+    color: #1c2b33;
+  }
+
+  .gnx-btn {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 13px 22px;
+    border-radius: 999px;
+    background-color: #ffffff;
+    color: #1c2b33;
+    border: 1px solid #cbd2d9;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    margin-bottom: 14px;
+  }
+
+  .gnx-btn:hover {
+    background-color: #f0f2f5;
+    border-color: #9aa5b1;
+  }
+
+  .gnx-btn-popular {
+    background-color: #0064e0;
+    border-color: #0064e0;
+    color: #ffffff;
+  }
+
+  .gnx-btn-popular:hover {
+    background-color: #0052b8;
+    border-color: #0052b8;
+  }
+
+  .gnx-renewal-note {
+    font-size: 0.78rem;
+    color: #6b7b8c;
+    line-height: 1.45;
+    margin: 0;
+  }
+
+  .gnx-divider {
+    border: none;
+    border-top: 1px solid #e4e6eb;
+    margin: 22px 0;
+  }
+
+  .gnx-features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .gnx-features li {
+    position: relative;
+    padding-left: 24px;
+    font-size: 0.89rem;
+    color: #344054;
+    line-height: 1.45;
+  }
+
+  .gnx-features li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #0064e0;
+    font-weight: 700;
+    font-size: 0.92rem;
+  }
+
+  .gnx-footnote {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #6b7b8c;
+    margin: 34px 0 0;
+  }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .gnx-pricing-grid {
+      grid-template-columns: 1fr;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .gnx-card:not(.gnx-card-popular) .gnx-card-body {
+      padding-top: 32px;
+    }
+  }
+</style>
+
+        <!-- =================================================================
+             5. SPLIT IMPACT / ACTIONS SECTION
+        ================================================================== -->
+        <section id="actions" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-10 max-w-[1280px] mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                <!-- Left Column (40% -> 5 cols) -->
+                <div class="lg:col-span-5">
+                    <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight text-[#1C2B33] leading-[1.14]">
+                        Stay informed about our actions
+                    </h2>
+                    <p class="mt-5 text-[16px] sm:text-[17px] text-[#65676B] leading-relaxed max-w-md">
+                        We're committed to helping businesses grow responsibly and making a positive impact.
+                    </p>
+                    <a href="#blog" class="mt-8 inline-flex items-center justify-center px-7 py-3 rounded-full bg-[#0064E0] hover:bg-[#0051B5] text-white text-[15px] font-medium transition-all duration-200 shadow-sm hover:shadow-md">
+                        Learn more
+                    </a>
+                </div>
+
+                <!-- Right Column (60% -> 7 cols): 3 Stacked Soft-Gray Rounded Cards -->
+                <div class="lg:col-span-7 flex flex-col gap-5">
+                    <!-- Card 1 -->
+                    <div class="group flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-6 p-5 sm:p-6 rounded-[24px] bg-[#F5F6F7] hover:bg-[#ECEEF0] transition-colors duration-200 cursor-pointer" onclick="openArticleById(5)">
+                        <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=400&h=400&q=80"
+                             onerror="this.src='https://placehold.co/240x240/E5E7EB/1C2B33?text=Safety'"
+                             alt="Safety and trust"
+                             class="w-24 h-24 sm:w-28 sm:h-28 rounded-[16px] object-cover flex-shrink-0 transition-transform duration-300 group-hover:scale-105">
+                        <div>
+                            <h3 class="text-[19px] font-semibold text-[#1C2B33]">Safety and trust</h3>
+                            <p class="mt-1.5 text-[15px] text-[#65676B] leading-relaxed">
+                                Protecting your brand voice and helping you connect with customers safely.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="group flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-6 p-5 sm:p-6 rounded-[24px] bg-[#F5F6F7] hover:bg-[#ECEEF0] transition-colors duration-200 cursor-pointer" onclick="openArticleById(2)">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=400&h=400&q=80"
+                             onerror="this.src='https://placehold.co/240x240/E5E7EB/1C2B33?text=Privacy'"
+                             alt="Data and privacy"
+                             class="w-24 h-24 sm:w-28 sm:h-28 rounded-[16px] object-cover flex-shrink-0 transition-transform duration-300 group-hover:scale-105">
+                        <div>
+                            <h3 class="text-[19px] font-semibold text-[#1C2B33]">Data and privacy</h3>
+                            <p class="mt-1.5 text-[15px] text-[#65676B] leading-relaxed">
+                                Giving you transparent control over your analytics and protecting customer information.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="group flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-6 p-5 sm:p-6 rounded-[24px] bg-[#F5F6F7] hover:bg-[#ECEEF0] transition-colors duration-200 cursor-pointer" onclick="openArticleById(0)">
+                        <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=400&h=400&q=80"
+                             onerror="this.src='https://placehold.co/240x240/E5E7EB/1C2B33?text=Innovation'"
+                             alt="Responsible innovation"
+                             class="w-24 h-24 sm:w-28 sm:h-28 rounded-[16px] object-cover flex-shrink-0 transition-transform duration-300 group-hover:scale-105">
+                        <div>
+                            <h3 class="text-[19px] font-semibold text-[#1C2B33]">Responsible innovation</h3>
+                            <p class="mt-1.5 text-[15px] text-[#65676B] leading-relaxed">
+                                Building scalable AI and growth tools with privacy and fairness in mind.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    
+
+    <!-- =================================================================
+         6. COMPREHENSIVE MULTI-COLUMN FOOTER
+    ================================================================== -->
+    <!-- GrowthNex Full-Width 4-Column Footer (Self-Contained CSS) -->
+<footer id="footer" class="gnx-footer">
+  <div class="gnx-footer-inner">
+    <div class="gnx-footer-grid">
+
+      <!-- Column 1: Brand Logo + Social Icons -->
+      <div class="gnx-footer-brand">
+        <a href="#" class="gnx-brand-link" aria-label="GrowthNex Home">
+          <svg class="gnx-brand-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="100" height="100" rx="22" fill="#0047FF"/>
+            <path d="M64 21H46C28.8792 21 15 34.8792 15 52C15 69.1208 28.8792 83 46 83H56L67 69H46C36.6112 69 29 61.3888 29 52C29 42.6112 36.6112 35 46 35H58.5L64 21Z" fill="#FFFFFF"/>
+            <path d="M68 21H79V38L72.5 31.5L62.5 43H51.5L66 26.5L61 21H68Z" fill="#FFFFFF"/>
+            <path d="M44 83H58L71 66.5V56H59L44 83Z" fill="#93B5FF"/>
+            <path d="M55 49H81V83H70V60H44L55 49Z" fill="#FFFFFF"/>
+          </svg>
+          <span class="gnx-brand-text">
+            <span class="gnx-brand-dark">Growth</span><span class="gnx-brand-blue">Nex</span>
+          </span>
+        </a>
+
+        <div class="gnx-social-row">
+          <!-- LinkedIn -->
+          <a href="https://www.linkedin.com/company/growthnexofficial/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+          </a>
+          <!-- Instagram -->
+          <a href="https://www.instagram.com/growthnex.build/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </a>
+          <!-- Email -->
+          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=team@thegrowthnex.com&su=Inquiry%20-%20GrowthNex" target="_blank" rel="noopener noreferrer" aria-label="Email GrowthNex">
+            <svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Column 2: GrowthNex Store & Support -->
+      <div class="gnx-footer-col">
+        <div class="gnx-col-group">
+          <h4>GrowthNex Store</h4>
+          <ul>
+            <li><a href="#platforms">Web Architecture</a></li>
+            <li><a href="#platforms">Meta Ads Deployment</a></li>
+            <li><a href="#platforms">Brand &amp; Catalog Sync</a></li>
+            <li><a href="#platforms">AI &amp; Analytics Suite</a></li>
+            <li><a href="#platforms">Integrations</a></li>
+            <li><a href="#pricing">Flexible (1 Month)</a></li>
+            <li><a href="#pricing">Growth Standard (2 Months)</a></li>
+            <li><a href="#pricing">Scale Lock (3 Months)</a></li>
+            <li><a href="#blog">Blog</a></li>
+          </ul>
+        </div>
+
+        <div class="gnx-col-group">
+          <h4>Support and legal</h4>
+          <ul>
+            <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=team@thegrowthnex.com&su=Support%20Request%20-%20GrowthNex" target="_blank" rel="noopener noreferrer">Help Centre</a></li>
+            <li><a href="https://forms.gle/wJaThHgwzXbGJc7cA" target="_blank" rel="noopener noreferrer">Onboarding Status</a></li>
+            <li><a href="#footer">Legal</a></li>
+            <li><a href="#footer">Terms of service</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Column 3: Community & Our actions -->
+      <div class="gnx-footer-col">
+        <div class="gnx-col-group">
+          <h4>Community</h4>
+          <ul>
+            <li><a href="#platforms">Startups &amp; Founders</a></li>
+            <li><a href="#platforms">D2C Brands</a></li>
+            <li><a href="#platforms">SMEs &amp; Retailers</a></li>
+            <li><a href="#platforms">Creators</a></li>
+            <li><a href="#platforms">ONDC Sellers</a></li>
+            <li><a href="https://forms.gle/hZ6cZoqqGyvpYbD27" target="_blank" rel="noopener noreferrer">Partner Programme</a></li>
+          </ul>
+        </div>
+
+        <div class="gnx-col-group">
+          <h4>Our actions</h4>
+          <ul>
+            <li><a href="#actions">Data and privacy</a></li>
+            <li><a href="#actions">Responsible business practices</a></li>
+            <li><a href="#actions">Accessibility</a></li>
+            <li><a href="#actions">MSME Governance</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Column 4: About us, Policies & Platform support -->
+      <div class="gnx-footer-col">
+        <div class="gnx-col-group">
+          <h4>About us</h4>
+          <ul>
+            <li><a href="#hero">About GrowthNex</a></li>
+            <li><a href="#footer">Company info</a></li>
+            <li><a href="#career">Careers</a></li>
+            <li><a href="#blog">Newsroom</a></li>
+          </ul>
+        </div>
+
+        <div class="gnx-col-group">
+          <h4>Site terms and policies</h4>
+          <ul>
+            <li><a href="#footer">Community Standards</a></li>
+            <li><a href="#footer">Privacy Policy</a></li>
+            <li><a href="#footer">Terms</a></li>
+            <li><a href="#footer">Cookie policy</a></li>
+          </ul>
+        </div>
+
+        <div class="gnx-col-group">
+          <h4>Platform support</h4>
+          <ul>
+            <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=team@thegrowthnex.com&su=Support%20Request%20-%20GrowthNex" target="_blank" rel="noopener noreferrer">GrowthNex Help Centre</a></li>
+            <li><a href="#gnx-subscribe">Executive Updates</a></li>
+            <li><a href="https://forms.gle/wJaThHgwzXbGJc7cA" target="_blank" rel="noopener noreferrer">Book Consultation</a></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Clean Bottom Bar -->
+    <div class="gnx-footer-bottom">
+      <span>&copy; 2026 GrowthNex. All rights reserved.</span>
+      <a href="mailto:team@thegrowthnex.com">team@thegrowthnex.com</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .gnx-footer {
+    width: 100%;
+    background-color: #ffffff;
+    border-top: 1px solid #e5e7eb;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    color: #1c2b33;
+    box-sizing: border-box;
+    clear: both;
+  }
+
+  .gnx-footer-inner {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 56px 32px 32px;
+    box-sizing: border-box;
+  }
+
+  .gnx-footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 40px 48px;
+    align-items: start;
+  }
+
+  .gnx-footer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .gnx-brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .gnx-brand-icon {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+  }
+
+  .gnx-brand-text {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .gnx-brand-dark { color: #030816; }
+  .gnx-brand-blue { color: #0047ff; }
+
+  .gnx-social-row {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .gnx-social-row a {
+    color: #4b4f56;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s ease;
+  }
+
+  .gnx-social-row a:hover {
+    color: #0047ff;
+  }
+
+  .gnx-footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    min-width: 0;
+  }
+
+  .gnx-col-group h4 {
+    margin: 0 0 12px 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: #1c2b33;
+  }
+
+  .gnx-col-group ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .gnx-col-group ul li a {
+    font-size: 13px;
+    color: #4b4f56;
+    text-decoration: none;
+    line-height: 1.4;
+    transition: color 0.15s ease;
+  }
+
+  .gnx-col-group ul li a:hover {
+    color: #1c2b33;
+    text-decoration: underline;
+  }
+
+  .gnx-footer-bottom {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid #f0f2f5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12px;
+    color: #65676b;
+  }
+
+  .gnx-footer-bottom a {
+    color: #65676b;
+    text-decoration: none;
+  }
+
+  .gnx-footer-bottom a:hover {
+    color: #0047ff;
+  }
+
+  @media (max-width: 900px) {
+    .gnx-footer-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 36px 28px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .gnx-footer-inner {
+      padding: 40px 20px 28px;
+    }
+    .gnx-footer-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+</style>
+    <!-- =================================================================
+         ARTICLE MODAL (Sleek reader modal for Blog posts)
+    ================================================================== -->
+    <div id="article-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/55 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-panel relative w-full max-w-3xl max-h-[90vh] bg-white rounded-[24px] shadow-2xl overflow-hidden flex flex-col">
+            <!-- Close Button -->
+            <button id="modal-close-btn" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-[#1C2B33] shadow-md flex items-center justify-center transition-transform hover:scale-105" aria-label="Close article">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <!-- Scrollable Content -->
+            <div class="overflow-y-auto">
+                <div class="w-full h-56 sm:h-72 overflow-hidden bg-gray-100">
+                    <img id="modal-image" src="" alt="" class="w-full h-full object-cover">
+                </div>
+                <div class="p-6 sm:p-10">
+                    <div class="flex flex-wrap items-center gap-3 text-[13px] mb-4">
+                        <span id="modal-category" class="px-3 py-1 rounded-full bg-[#0064E0]/10 text-[#0064E0] font-semibold"></span>
+                        <span id="modal-date" class="text-[#65676B]"></span>
+                        <span class="text-gray-300">•</span>
+                        <span id="modal-readtime" class="text-[#65676B]"></span>
+                    </div>
+                    <h2 id="modal-title" class="text-2xl sm:text-3xl font-semibold tracking-tight text-[#1C2B33] leading-tight"></h2>
+                    <p id="modal-author" class="mt-3 text-[14px] font-medium text-[#65676B]"></p>
+                    <div id="modal-body" class="mt-6 space-y-4 text-[16px] text-[#1C2B33]/85 leading-relaxed"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification (replaces alert()) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-[#1C2B33] text-white text-[14px] font-medium shadow-xl opacity-0 pointer-events-none transition-all duration-300 transform translate-y-2">
+        Notification message
+    </div>
+
+    <!-- =================================================================
+         JAVASCRIPT LOGIC
+    ================================================================== -->
+    <script>
+        // -----------------------------------------------------------------
+        // 1. BLOG DATA (6 Realistic Growthnex Articles)
+        // -----------------------------------------------------------------
+        const blogPosts = [
+            {
+                id: 0,
+                title: "Give your growth workflow a voice with AI assistants",
+                category: "AI & Tech",
+                date: "December 14, 2026",
+                readTime: "4 min read",
+                author: "Ananya Verma, VP of AI Product",
+                image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=80",
+                excerpt: "Discover how voice-first AI workflows are eliminating repetitive reporting and helping teams focus on creative strategy.",
+                content: [
+                    "Modern growth teams spend nearly a third of their week pulling reports, cross-checking attribution spreadsheets, and summarizing weekly metrics. At Growthnex, we believe intelligence should meet you where you already work.",
+                    "Our latest voice-first AI assistant lets marketers and founders query live performance dashboards using natural conversation. Simply ask how your latest campaign performed across regions, and receive an instant, visually structured summary with actionable next steps.",
+                    "Designed with enterprise privacy at its core, every query runs inside your dedicated workspace without sharing proprietary customer data with external models. Early adopters have reported a 40% reduction in manual reporting time."
+                ]
+            },
+            {
+                id: 1,
+                title: "Growthnex's new agreements bring clean manufacturing to data centres",
+                category: "Sustainability",
+                date: "December 8, 2026",
+                readTime: "5 min read",
+                author: "Rohan Mehta, Head of Infrastructure",
+                image: "https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=900&q=80",
+                excerpt: "We're partnering with renewable energy leaders to ensure our global analytics cloud operates at net-zero carbon emissions.",
+                content: [
+                    "As digital demand scales globally, the environmental footprint of cloud computing matters more than ever. Today, Growthnex is announcing multi-year clean energy agreements covering 100% of our European and Asia-Pacific data centre capacity.",
+                    "Beyond clean power, our new hardware partnerships focus on low-carbon steel, recycled cooling systems, and modular server architecture that extends equipment lifecycles by up to five years.",
+                    "Sustainability isn't just a corporate milestone—it's a direct commitment to our customers who want high-speed digital growth without compromising the planet."
+                ]
+            },
+            {
+                id: 2,
+                title: "Scaling privacy-first marketing in a cookieless world",
+                category: "Strategy",
+                date: "November 29, 2026",
+                readTime: "6 min read",
+                author: "Clara Lindqvist, Chief Privacy Officer",
+                image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80",
+                excerpt: "Why transparent first-party data strategies are outperforming legacy tracking—and how brands can build lasting trust.",
+                content: [
+                    "The era of opaque third-party tracking is firmly behind us. Consumers expect clarity on how their data is collected and value in return for sharing it.",
+                    "Growthnex's Privacy-First Attribution Suite empowers brands to measure true campaign lift using aggregated, consent-based signals. Instead of chasing individual cookies, teams gain clearer insights into cohort behavior and long-term retention.",
+                    "Businesses that embrace transparent data practices aren't just staying compliant—they're seeing higher engagement rates and stronger customer loyalty across every channel."
+                ]
+            },
+            {
+                id: 3,
+                title: "Inside modern analytics: Turning raw signals into revenue",
+                category: "Growth",
+                date: "November 19, 2026",
+                readTime: "4 min read",
+                author: "David Chen, Director of Analytics",
+                image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80",
+                excerpt: "A practical framework for unifying product, marketing, and sales data inside a single Growthnex source of truth.",
+                content: [
+                    "Data silos are the silent growth killer for scaling organizations. When marketing measures clicks, product tracks feature usage, and sales focuses on closed-won deals separately, critical insights slip through the cracks.",
+                    "In this guide, we walk through how high-performing teams unify their event streams inside Growthnex Analytics to spot expansion opportunities before a customer even raises a hand.",
+                    "With automated anomaly detection and real-time cohort alerts, your team can respond to market shifts in hours rather than waiting for end-of-quarter reviews."
+                ]
+            },
+            {
+                id: 4,
+                title: "How team automation is redefining creative velocity",
+                category: "AI & Tech",
+                date: "November 10, 2026",
+                readTime: "5 min read",
+                author: "Priya Nair, Lead Solutions Architect",
+                image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80",
+                excerpt: "See how fast-growing teams automate QA, localization, and scheduling so creatives can focus on storytelling.",
+                content: [
+                    "Automation shouldn't replace human creativity—it should protect it. By handing off repetitive coordination tasks to smart workflows, creative teams regain the space to think boldly.",
+                    "Growthnex Workflows connects seamlessly with your existing design and publishing stack, automatically resizing assets, checking brand tone guidelines, and scheduling localized launches across time zones.",
+                    "Across 120 customer teams surveyed this quarter, creative launch cycles sped up by 2.4x while brand consistency scores reached an all-time high."
+                ]
+            },
+            {
+                id: 5,
+                title: "Expanding customer trust protections to teams worldwide",
+                category: "Growth",
+                date: "October 28, 2026",
+                readTime: "4 min read",
+                author: "Marcus Johnson, Trust & Safety Lead",
+                image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=900&q=80",
+                excerpt: "New zero-trust controls, automated compliance auditing, and transparent brand safety shields are now live globally.",
+                content: [
+                    "Trust takes years to build and moments to lose. As businesses expand into new international markets, protecting both customer data and brand integrity is essential.",
+                    "Today we're rolling out expanded Trust Shields across all Growthnex Enterprise and Business plans—featuring real-time anomaly alerts, role-based access governance, and automated regional compliance checks.",
+                    "Every organization, regardless of size, deserves enterprise-grade safety tools that work quietly in the background."
+                ]
+            }
+        ];
+
+        // -----------------------------------------------------------------
+        // 2. HERO CAROUSEL LOGIC
+        // -----------------------------------------------------------------
+        const heroSlides = document.querySelectorAll('.hero-slide');
+        const heroDots = document.querySelectorAll('.hero-dot');
+        const heroToggleBtn = document.getElementById('hero-toggle-btn');
+        const heroPauseIcon = document.getElementById('hero-pause-icon');
+        const heroPlayIcon = document.getElementById('hero-play-icon');
+
+        let currentHeroSlide = 0;
+        let isHeroPlaying = true;
+        let heroTimer = null;
+
+        function goToHeroSlide(index) {
+            heroSlides[currentHeroSlide].classList.remove('active');
+            heroDots[currentHeroSlide].classList.remove('bg-white', 'ring-2', 'ring-white/30');
+            heroDots[currentHeroSlide].classList.add('bg-white/45');
+
+            currentHeroSlide = (index + heroSlides.length) % heroSlides.length;
+
+            heroSlides[currentHeroSlide].classList.add('active');
+            heroDots[currentHeroSlide].classList.add('bg-white', 'ring-2', 'ring-white/30');
+            heroDots[currentHeroSlide].classList.remove('bg-white/45');
+        }
+
+        function startHeroTimer() {
+            stopHeroTimer();
+            heroTimer = setInterval(() => {
+                goToHeroSlide(currentHeroSlide + 1);
+            }, 5500);
+        }
+
+        function stopHeroTimer() {
+            if (heroTimer) clearInterval(heroTimer);
+        }
+
+        heroDots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                const idx = parseInt(dot.dataset.index, 10);
+                goToHeroSlide(idx);
+                if (isHeroPlaying) startHeroTimer();
+            });
+        });
+
+        heroToggleBtn.addEventListener('click', () => {
+            isHeroPlaying = !isHeroPlaying;
+            if (isHeroPlaying) {
+                startHeroTimer();
+                heroPauseIcon.classList.remove('hidden');
+                heroPlayIcon.classList.add('hidden');
+                heroToggleBtn.setAttribute('aria-label', 'Pause carousel');
+            } else {
+                stopHeroTimer();
+                heroPauseIcon.classList.add('hidden');
+                heroPlayIcon.classList.remove('hidden');
+                heroToggleBtn.setAttribute('aria-label', 'Play carousel');
+            }
+        });
+
+        startHeroTimer();
+
+        // -----------------------------------------------------------------
+        // 3. INTERACTIVE BLOG SECTION (Expand/Collapse + Category Filter)
+        // -----------------------------------------------------------------
+        const blogGrid = document.getElementById('blog-grid');
+        const blogExpandBtn = document.getElementById('blog-expand-btn');
+        const blogFilters = document.getElementById('blog-filters');
+        const filterPills = document.querySelectorAll('.filter-pill');
+
+        let isBlogExpanded = false;
+        let activeCategory = 'All';
+
+        function renderBlogPosts() {
+            const filtered = activeCategory === 'All'
+                ? blogPosts
+                : blogPosts.filter(post => post.category === activeCategory);
+
+            const visiblePosts = isBlogExpanded ? filtered : filtered.slice(0, 3);
+
+            blogGrid.innerHTML = visiblePosts.map(post => `
+                <article class="group flex flex-col cursor-pointer" onclick="openArticleById(${post.id})">
+                    <div class="w-full aspect-[4/3] rounded-[16px] overflow-hidden bg-[#F2F4F7]">
+                        <img src="${post.image}"
+                             onerror="this.src='https://placehold.co/800x600/F2F4F7/1C2B33?text=Growthnex+Blog'"
+                             alt="${post.title}"
+                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    </div>
+                    <div class="mt-4 flex items-center gap-2 text-[12px] font-medium text-[#65676B]">
+                        <span class="text-[#0064E0] font-semibold">${post.category}</span>
+                        <span>•</span>
+                        <span>${post.date}</span>
+                    </div>
+                    <h3 class="mt-2 text-[18px] sm:text-[19px] font-semibold text-[#1C2B33] leading-snug group-hover:text-[#0064E0] transition-colors">
+                        ${post.title}
+                    </h3>
+                    <div class="mt-4 pt-1 arrow-link inline-flex items-center gap-2 text-[14px] font-medium text-[#1C2B33]">
+                        <span class="arrow-circle w-6 h-6 rounded-full border border-gray-300 flex items-center justify-center transition-colors duration-200">
+                            <svg class="arrow-icon w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                            </svg>
+                        </span>
+                        <span>Read more</span>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        blogExpandBtn.addEventListener('click', () => {
+            isBlogExpanded = !isBlogExpanded;
+            if (isBlogExpanded) {
+                blogExpandBtn.textContent = 'Show fewer articles';
+                blogFilters.classList.remove('hidden');
+            } else {
+                blogExpandBtn.textContent = 'See more at Blog';
+                blogFilters.classList.add('hidden');
+                activeCategory = 'All';
+                filterPills.forEach(p => {
+                    p.classList.remove('active', 'bg-[#1C2B33]', 'text-white');
+                    p.classList.add('bg-[#F2F4F7]', 'text-[#1C2B33]');
+                });
+                filterPills[0].classList.add('active', 'bg-[#1C2B33]', 'text-white');
+                filterPills[0].classList.remove('bg-[#F2F4F7]', 'text-[#1C2B33]');
+            }
+            renderBlogPosts();
+        });
+
+        filterPills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                activeCategory = pill.dataset.category;
+                filterPills.forEach(p => {
+                    p.classList.remove('active', 'bg-[#1C2B33]', 'text-white');
+                    p.classList.add('bg-[#F2F4F7]', 'text-[#1C2B33]');
+                });
+                pill.classList.add('active', 'bg-[#1C2B33]', 'text-white');
+                pill.classList.remove('bg-[#F2F4F7]', 'text-[#1C2B33]');
+                renderBlogPosts();
+            });
+        });
+
+        renderBlogPosts();
+
+        // -----------------------------------------------------------------
+        // 4. ARTICLE MODAL LOGIC
+        // -----------------------------------------------------------------
+        const modal = document.getElementById('article-modal');
+        const modalCloseBtn = document.getElementById('modal-close-btn');
+        const modalImage = document.getElementById('modal-image');
+        const modalCategory = document.getElementById('modal-category');
+        const modalDate = document.getElementById('modal-date');
+        const modalReadtime = document.getElementById('modal-readtime');
+        const modalTitle = document.getElementById('modal-title');
+        const modalAuthor = document.getElementById('modal-author');
+        const modalBody = document.getElementById('modal-body');
+
+        function openArticleById(id) {
+            const post = blogPosts.find(p => p.id === id);
+            if (!post) return;
+
+            modalImage.src = post.image;
+            modalImage.alt = post.title;
+            modalCategory.textContent = post.category;
+            modalDate.textContent = post.date;
+            modalReadtime.textContent = post.readTime;
+            modalTitle.textContent = post.title;
+            modalAuthor.textContent = `By ${post.author}`;
+            modalBody.innerHTML = post.content.map(p => `<p>${p}</p>`).join('');
+
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeArticleModal() {
+            modal.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        modalCloseBtn.addEventListener('click', closeArticleModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeArticleModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('open')) closeArticleModal();
+        });
+
+        // -----------------------------------------------------------------
+        // 5. SHOWCASE CAROUSEL LOGIC
+        // -----------------------------------------------------------------
+        const showcaseSlides = document.querySelectorAll('.showcase-slide');
+        const showcaseToggleBtn = document.getElementById('showcase-toggle-btn');
+        const showcasePauseIcon = document.getElementById('showcase-pause-icon');
+        const showcasePlayIcon = document.getElementById('showcase-play-icon');
+
+        let currentShowcase = 0;
+        let isShowcasePlaying = true;
+        let showcaseTimer = null;
+
+        function nextShowcaseSlide() {
+            showcaseSlides[currentShowcase].classList.remove('active');
+            currentShowcase = (currentShowcase + 1) % showcaseSlides.length;
+            showcaseSlides[currentShowcase].classList.add('active');
+        }
+
+        function startShowcaseTimer() {
+            if (showcaseTimer) clearInterval(showcaseTimer);
+            showcaseTimer = setInterval(nextShowcaseSlide, 4800);
+        }
+
+        showcaseToggleBtn.addEventListener('click', () => {
+            isShowcasePlaying = !isShowcasePlaying;
+            if (isShowcasePlaying) {
+                startShowcaseTimer();
+                showcasePauseIcon.classList.remove('hidden');
+                showcasePlayIcon.classList.add('hidden');
+            } else {
+                clearInterval(showcaseTimer);
+                showcasePauseIcon.classList.add('hidden');
+                showcasePlayIcon.classList.remove('hidden');
+            }
+        });
+
+        startShowcaseTimer();
+
+        // -----------------------------------------------------------------
+        // 6. MOBILE MENU & TOAST NOTIFICATION
+        // -----------------------------------------------------------------
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIconOpen = document.getElementById('menu-icon-open');
+        const menuIconClose = document.getElementById('menu-icon-close');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            menuIconOpen.classList.toggle('hidden', !isHidden);
+            menuIconClose.classList.toggle('hidden', isHidden);
+            mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIconOpen.classList.remove('hidden');
+                menuIconClose.classList.add('hidden');
+            });
+        });
+
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+            }, 3000);
+        }
+    </script>
+
+    <div id="careerModal" class="gn-modal-backdrop" aria-hidden="true" role="dialog" aria-labelledby="careerModalTitle">
+    <div class="gn-modal-container">
+
+        <!-- Sticky Top Header -->
+        <header class="gn-modal-header">
+            <div class="gn-brand-badge">
+                <span class="gn-dot"></span> GrowthNex Careers
+            </div>
+            <button type="button" id="closeCareerBtn" class="gn-close-btn" aria-label="Close careers panel">
+                &times;
+            </button>
+        </header>
+
+        <!-- Scrollable Job Posting Content -->
+        <div class="gn-modal-body">
+            <div class="gn-role-hero">
+                <span class="gn-tag">Now Hiring • Commercial &amp; Operations</span>
+                <h1 id="careerModalTitle" class="gn-role-title">
+                    Business Intelligence &amp; Growth Operations Associate
+                </h1>
+                <div class="gn-meta-row">
+                    <span><strong>Work Mode:</strong> Remote (Pan-India)</span>
+                    <span class="gn-sep">•</span>
+                    <span><strong>Organization:</strong> GrowthNex (MSME Registered Enterprise)</span>
+                    <span class="gn-sep">•</span>
+                    <span><strong>Track:</strong> Individual Contributor</span>
+                </div>
+            </div>
+
+            <hr class="gn-divider" />
+
+            <!-- Section: About the Role -->
+            <section class="gn-section">
+                <h2>About the Role</h2>
+                <p>
+                    GrowthNex is looking for a commercially driven <strong>Business Intelligence &amp; Growth Operations Associate</strong> who can independently identify high-potential business opportunities and convert them into measurable revenue.
+                </p>
+                <p>
+                    This is a remote, individual-contributor role. You will own the end-to-end commercial pipeline—from market research and decision-maker identification to structured outreach, requirement discovery, deal closing, and client onboarding.
+                </p>
+            </section>
+
+            <!-- Section: What You Will Do -->
+            <section class="gn-section">
+                <h2>What You Will Do</h2>
+                <ul class="gn-list">
+                    <li>Research businesses, brands, and industries to identify commercial growth opportunities.</li>
+                    <li>Identify key decision-makers and map relevant business requirements.</li>
+                    <li>Initiate professional outreach and introduce GrowthNex’s solutions.</li>
+                    <li>Conduct discovery conversations, present tailored proposals, and negotiate deals toward closure.</li>
+                    <li>Build, update, and manage a structured prospect and opportunity pipeline.</li>
+                    <li>Maintain disciplined follow-ups to drive consistent conversions.</li>
+                    <li>Achieve defined monthly client acquisition and revenue milestones.</li>
+                </ul>
+            </section>
+
+            <!-- Section: Compensation & Progression Structure -->
+            <section class="gn-section gn-highlight-box">
+                <h2>Compensation &amp; Progression Structure</h2>
+                <ul class="gn-list">
+                    <li>
+                        <strong>Initial 3-Month Evaluation Phase:</strong> Structured as a target-linked, performance-driven engagement featuring a <strong>5% uncapped commission</strong> on eligible, realized client revenue, alongside a monthly milestone-based retainer/bonus unlocked upon achieving the defined monthly client acquisition benchmark.
+                    </li>
+                    <li>
+                        <strong>Post-Evaluation Confirmation:</strong> Upon successfully meeting the 3-month acquisition, quality and conduct benchmarks, associates become eligible for transition into a confirmed full-time compensation structure plus ongoing performance incentives.
+                    </li>
+                    <li>
+                        <strong>Payout Timeline:</strong> Eligible commissions on verified, cleared client payments are processed within <strong>24–48 hours</strong> of payment realization and internal verification. Detailed compensation figures and slabs are shared formally in the Role &amp; Offer Documentation during the selection stage.
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Section: Who Should Apply -->
+            <section class="gn-section">
+                <h2>Who Should Apply?</h2>
+                <p>We are looking for individuals who are:</p>
+                <ul class="gn-list">
+                    <li>Commercially driven, self-motivated and target-oriented.</li>
+                    <li>Strong in business research, analytical thinking and written/verbal communication.</li>
+                    <li>Comfortable initiating conversations with founders and business decision-makers.</li>
+                    <li>Disciplined with daily follow-ups, pipeline tracking and independent execution.</li>
+                    <li>Proficient in Excel / Google Sheets and online market research.</li>
+                </ul>
+            </section>
+
+            <!-- Section: Important Terms & Conditions -->
+            <section class="gn-section gn-terms-box">
+                <h2>Important Terms &amp; Conditions</h2>
+                <ol class="gn-ordered-list">
+                    <li>
+                        <strong>Remote &amp; Independent Execution:</strong> This is a 100% remote, deliverable and target-driven role. Candidates must have a reliable laptop/smartphone and stable internet connection.
+                    </li>
+                    <li>
+                        <strong>Qualifying Conversions:</strong> Commissions and monthly milestone targets apply strictly to verified, paid and officially onboarded clients—unpaid leads, verbal commitments or cancelled engagements do not qualify.
+                    </li>
+                    <li>
+                        <strong>Verification &amp; Statutory Compliance:</strong> All payouts are subject to internal payment verification, applicable statutory deductions (such as TDS) and submission of valid KYC/PAN details during onboarding.
+                    </li>
+                    <li>
+                        <strong>Selection Process:</strong> Applications undergo resume and response screening, followed by a telephonic screening call, evaluation round and formal documentation review prior to onboarding.
+                    </li>
+                    <li>
+                        <strong>Confidentiality &amp; Data Integrity:</strong> All prospect data, commercial strategies, pricing structures and client records accessed during the engagement remain strictly confidential and the exclusive property of GrowthNex.
+                    </li>
+                </ol>
+            </section>
+        </div>
+
+        <!-- Sticky Bottom CTA Bar -->
+        <footer class="gn-modal-footer">
+            <div class="gn-footer-note">
+                Takes ~ 5 minutes | Official Application
+            </div>
+            <div class="gn-footer-actions">
+                <button type="button" id="cancelCareerBtn" class="gn-btn-secondary">Close</button>
+                <a href="https://forms.gle/hZ6cZoqqGyvpYbD27"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="gn-btn-primary">
+                    Apply Now &rarr;
+                </a>
+            </div>
+        </footer>
+
+    </div>
+</div>
+
+
+
+<style>
+    .gn-modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        background: rgba(12, 18, 28, 0.65);
+        backdrop-filter: blur(4px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    .gn-modal-backdrop.is-open {
+        display: flex;
+    }
+
+    .gn-modal-container {
+        width: 100%;
+        max-width: 780px;
+        max-height: 90vh;
+        background: #ffffff;
+        color: #1c2b33;
+        border-radius: 18px;
+        border: 1px solid #e4e6eb;
+        box-shadow: 0 24px 60px rgba(12, 18, 28, 0.28);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    .gn-modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 24px;
+        background: #ffffff;
+        border-bottom: 1px solid #e4e6eb;
+        position: sticky;
+        top: 0;
+        z-index: 2;
+    }
+
+    .gn-brand-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: #1c2b33;
+    }
+
+    .gn-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #0064e0;
+    }
+
+    .gn-close-btn {
+        background: #f0f2f5;
+        color: #1c2b33;
+        border: none;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        font-size: 1.35rem;
+        line-height: 1;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .gn-close-btn:hover {
+        background: #e4e6eb;
+    }
+
+    .gn-modal-body {
+        padding: 28px 28px 36px;
+        overflow-y: auto;
+        flex: 1;
+    }
+
+    .gn-tag {
+        display: inline-block;
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: #0064e0;
+        background: #e7f0ff;
+        padding: 5px 12px;
+        border-radius: 999px;
+        margin-bottom: 12px;
+    }
+
+    .gn-role-title {
+        font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+        font-weight: 700;
+        color: #1c2b33;
+        margin: 0 0 12px;
+        line-height: 1.25;
+    }
+
+    .gn-meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 0.88rem;
+        color: #54656f;
+    }
+
+    .gn-divider {
+        border: none;
+        border-top: 1px solid #e4e6eb;
+        margin: 22px 0;
+    }
+
+    .gn-section {
+        margin-bottom: 24px;
+    }
+
+    .gn-section h2 {
+        font-size: 1.12rem;
+        font-weight: 700;
+        color: #1c2b33;
+        margin: 0 0 10px;
+    }
+
+    .gn-section p {
+        font-size: 0.94rem;
+        line-height: 1.6;
+        color: #344054;
+        margin: 0 0 10px;
+    }
+
+    .gn-list,
+    .gn-ordered-list {
+        margin: 0;
+        padding-left: 20px;
+        color: #344054;
+        font-size: 0.92rem;
+        line-height: 1.6;
+    }
+
+    .gn-list li,
+    .gn-ordered-list li {
+        margin-bottom: 7px;
+    }
+
+    .gn-highlight-box {
+        background: #f8f9fa;
+        border: 1px solid #dce6f5;
+        border-left: 4px solid #0064e0;
+        border-radius: 12px;
+        padding: 18px 20px;
+    }
+
+    .gn-terms-box {
+        background: #f8f9fa;
+        border: 1px solid #e4e6eb;
+        border-radius: 12px;
+        padding: 18px 20px;
+    }
+
+    .gn-modal-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 16px 24px;
+        background: #ffffff;
+        border-top: 1px solid #e4e6eb;
+        position: sticky;
+        bottom: 0;
+    }
+
+    .gn-footer-note {
+        font-size: 0.84rem;
+        color: #54656f;
+    }
+
+    .gn-footer-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .gn-btn-secondary {
+        background: #ffffff;
+        color: #1c2b33;
+        border: 1px solid #cbd2d9;
+        border-radius: 999px;
+        padding: 10px 20px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .gn-btn-secondary:hover {
+        background: #f0f2f5;
+    }
+
+    .gn-btn-primary {
+        background: #0064e0;
+        color: #ffffff;
+        text-decoration: none;
+        border-radius: 999px;
+        padding: 10px 22px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .gn-btn-primary:hover {
+        background: #0052b8;
+    }
+
+    @media (max-width: 640px) {
+        .gn-modal-backdrop {
+            padding: 10px;
+        }
+
+        .gn-modal-body {
+            padding: 20px 18px 26px;
+        }
+
+        .gn-modal-footer {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .gn-footer-actions {
+            justify-content: flex-end;
+        }
+    }
+</style>
+
+<script>
+    (function () {
+        const modal = document.getElementById("careerModal");
+        const closeBtn = document.getElementById("closeCareerBtn");
+        const cancelBtn = document.getElementById("cancelCareerBtn");
+
+        if (!modal) return;
+
+        function openModal() {
+            modal.classList.add("is-open");
+            modal.setAttribute("aria-hidden", "false");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeModal() {
+            modal.classList.remove("is-open");
+            modal.setAttribute("aria-hidden", "true");
+            document.body.style.overflow = "";
+        }
+
+        document.addEventListener("click", function (e) {
+            const trigger = e.target.closest('a[href="#career"], a[href="#Career"]');
+            if (trigger) {
+                e.preventDefault();
+                e.stopPropagation();
+                openModal();
+            }
+        }, true);
+
+        if (closeBtn) closeBtn.addEventListener("click", closeModal);
+        if (cancelBtn) cancelBtn.addEventListener("click", closeModal);
+
+        modal.addEventListener("click", function (e) {
+            if (e.target === modal) closeModal();
+        });
+
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape" && modal.classList.contains("is-open")) {
+                closeModal();
+            }
+        });
+    })();
+</script>
+
+
+</body>
+</html>
