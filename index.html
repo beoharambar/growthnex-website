@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Growthnex — Building the Future of Business Growth</title>
+    <title>Growthnex | Build What’s Next</title>
     <!-- Load Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Load Google Font: Inter -->
@@ -128,6 +128,292 @@
             scrollbar-width: none;
         }
     </style>
+
+<style>
+  .gnx-pricing-section {
+    background-color: #ffffff;
+    color: #1c2b33;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    padding: 80px 20px;
+  }
+
+  .gnx-pricing-container {
+    max-width: 1140px;
+    margin: 0 auto;
+  }
+
+  .gnx-pricing-header {
+    text-align: center;
+    margin-bottom: 52px;
+  }
+
+  .gnx-eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #0064e0;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+
+  .gnx-pricing-header h2 {
+    font-size: clamp(1.85rem, 3vw, 2.5rem);
+    font-weight: 700;
+    margin: 0 0 12px;
+    letter-spacing: -0.025em;
+    color: #1c2b33;
+  }
+
+  .gnx-pricing-header p {
+    font-size: 1.02rem;
+    color: #54656f;
+    max-width: 620px;
+    margin: 0 auto;
+    line-height: 1.55;
+  }
+
+  .gnx-pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .gnx-card {
+    background-color: #f8f9fa;
+    border: 1px solid #e4e6eb;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .gnx-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(28, 43, 51, 0.08);
+    border-color: #cbd2d9;
+  }
+
+  .gnx-card-popular {
+    background-color: #ffffff;
+    border: 2px solid #0064e0;
+    box-shadow: 0 16px 40px rgba(0, 100, 224, 0.12);
+  }
+
+  .gnx-card-popular:hover {
+    border-color: #0055c2;
+    box-shadow: 0 20px 46px rgba(0, 100, 224, 0.16);
+  }
+
+  .gnx-popular-banner {
+    background-color: #0064e0;
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 0.08em;
+    padding: 8px 12px;
+  }
+
+  .gnx-card-body {
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .gnx-card:not(.gnx-card-popular) .gnx-card-body {
+    padding-top: 40px;
+  }
+
+  .gnx-plan-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .gnx-icon {
+    color: #0064e0;
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .gnx-plan-title h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 0;
+    color: #1c2b33;
+  }
+
+  .gnx-plan-desc {
+    font-size: 0.9rem;
+    color: #54656f;
+    line-height: 1.5;
+    margin: 0 0 24px;
+    min-height: 44px;
+  }
+
+  .gnx-price-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .gnx-old-price {
+    font-size: 0.85rem;
+    color: #7b8a97;
+    text-decoration: line-through;
+  }
+
+  .gnx-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background-color: #e4e6eb;
+    color: #344054;
+  }
+
+  .gnx-badge-popular {
+    background-color: #e7f0ff;
+    color: #0064e0;
+  }
+
+  .gnx-price {
+    font-size: 2.35rem;
+    font-weight: 800;
+    color: #1c2b33;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    margin-bottom: 6px;
+  }
+
+  .gnx-currency {
+    font-size: 1.35rem;
+    font-weight: 700;
+    vertical-align: top;
+    margin-right: 2px;
+    display: inline-block;
+    margin-top: 6px;
+  }
+
+  .gnx-period {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #54656f;
+    margin-left: 2px;
+  }
+
+  .gnx-billing-note {
+    font-size: 0.86rem;
+    color: #4e5d6c;
+    margin: 0 0 22px;
+  }
+
+  .gnx-billing-note strong {
+    color: #1c2b33;
+  }
+
+  .gnx-btn {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 13px 22px;
+    border-radius: 999px;
+    background-color: #ffffff;
+    color: #1c2b33;
+    border: 1px solid #cbd2d9;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    margin-bottom: 14px;
+  }
+
+  .gnx-btn:hover {
+    background-color: #f0f2f5;
+    border-color: #9aa5b1;
+  }
+
+  .gnx-btn-popular {
+    background-color: #0064e0;
+    border-color: #0064e0;
+    color: #ffffff;
+  }
+
+  .gnx-btn-popular:hover {
+    background-color: #0052b8;
+    border-color: #0052b8;
+  }
+
+  .gnx-renewal-note {
+    font-size: 0.78rem;
+    color: #6b7b8c;
+    line-height: 1.45;
+    margin: 0;
+  }
+
+  .gnx-divider {
+    border: none;
+    border-top: 1px solid #e4e6eb;
+    margin: 22px 0;
+  }
+
+  .gnx-features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .gnx-features li {
+    position: relative;
+    padding-left: 24px;
+    font-size: 0.89rem;
+    color: #344054;
+    line-height: 1.45;
+  }
+
+  .gnx-features li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #0064e0;
+    font-weight: 700;
+    font-size: 0.92rem;
+  }
+
+  .gnx-footnote {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #6b7b8c;
+    margin: 34px 0 0;
+  }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .gnx-pricing-grid {
+      grid-template-columns: 1fr;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .gnx-card:not(.gnx-card-popular) .gnx-card-body {
+      padding-top: 32px;
+    }
+  }
+</style>
+
+<title>GrowthNex|Digital Commerce Infrastructure</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230047FF'/%3E%3Cpath d='M64 21H46C28.88 21 15 34.88 15 52C15 69.12 28.88 83 46 83H56L67 69H46C36.61 69 29 61.39 29 52C29 42.61 36.61 35 46 35H58.5L64 21Z' fill='%23FFFFFF'/%3E%3Cpath d='M68 21H79V38L72.5 31.5L62.5 43H51.5L66 26.5L61 21H68Z' fill='%23FFFFFF'/%3E%3Cpath d='M44 83H58L71 66.5V56H59L44 83Z' fill='%2393B5FF'/%3E%3Cpath d='M55 49H81V83H70V60H44L55 49Z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+
 </head>
 <body class="bg-white text-[#1C2B33] selection:bg-[#0064E0]/15 selection:text-[#0064E0]">
 
@@ -761,288 +1047,6 @@
     });
   })();
 </script>
-
-<style>
-  .gnx-pricing-section {
-    background-color: #ffffff;
-    color: #1c2b33;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-    padding: 80px 20px;
-  }
-
-  .gnx-pricing-container {
-    max-width: 1140px;
-    margin: 0 auto;
-  }
-
-  .gnx-pricing-header {
-    text-align: center;
-    margin-bottom: 52px;
-  }
-
-  .gnx-eyebrow {
-    display: inline-block;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: #0064e0;
-    margin-bottom: 10px;
-    text-transform: uppercase;
-  }
-
-  .gnx-pricing-header h2 {
-    font-size: clamp(1.85rem, 3vw, 2.5rem);
-    font-weight: 700;
-    margin: 0 0 12px;
-    letter-spacing: -0.025em;
-    color: #1c2b33;
-  }
-
-  .gnx-pricing-header p {
-    font-size: 1.02rem;
-    color: #54656f;
-    max-width: 620px;
-    margin: 0 auto;
-    line-height: 1.55;
-  }
-
-  .gnx-pricing-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    align-items: stretch;
-  }
-
-  .gnx-card {
-    background-color: #f8f9fa;
-    border: 1px solid #e4e6eb;
-    border-radius: 18px;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-  }
-
-  .gnx-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 30px rgba(28, 43, 51, 0.08);
-    border-color: #cbd2d9;
-  }
-
-  .gnx-card-popular {
-    background-color: #ffffff;
-    border: 2px solid #0064e0;
-    box-shadow: 0 16px 40px rgba(0, 100, 224, 0.12);
-  }
-
-  .gnx-card-popular:hover {
-    border-color: #0055c2;
-    box-shadow: 0 20px 46px rgba(0, 100, 224, 0.16);
-  }
-
-  .gnx-popular-banner {
-    background-color: #0064e0;
-    color: #ffffff;
-    font-size: 0.72rem;
-    font-weight: 700;
-    text-align: center;
-    letter-spacing: 0.08em;
-    padding: 8px 12px;
-  }
-
-  .gnx-card-body {
-    padding: 32px 28px;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-  }
-
-  .gnx-card:not(.gnx-card-popular) .gnx-card-body {
-    padding-top: 40px;
-  }
-
-  .gnx-plan-title {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 10px;
-  }
-
-  .gnx-icon {
-    color: #0064e0;
-    display: inline-flex;
-    align-items: center;
-    flex-shrink: 0;
-  }
-
-  .gnx-plan-title h3 {
-    font-size: 1.2rem;
-    font-weight: 700;
-    margin: 0;
-    color: #1c2b33;
-  }
-
-  .gnx-plan-desc {
-    font-size: 0.9rem;
-    color: #54656f;
-    line-height: 1.5;
-    margin: 0 0 24px;
-    min-height: 44px;
-  }
-
-  .gnx-price-meta {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 6px;
-  }
-
-  .gnx-old-price {
-    font-size: 0.85rem;
-    color: #7b8a97;
-    text-decoration: line-through;
-  }
-
-  .gnx-badge {
-    font-size: 0.72rem;
-    font-weight: 700;
-    padding: 3px 10px;
-    border-radius: 999px;
-    background-color: #e4e6eb;
-    color: #344054;
-  }
-
-  .gnx-badge-popular {
-    background-color: #e7f0ff;
-    color: #0064e0;
-  }
-
-  .gnx-price {
-    font-size: 2.35rem;
-    font-weight: 800;
-    color: #1c2b33;
-    line-height: 1.1;
-    letter-spacing: -0.025em;
-    margin-bottom: 6px;
-  }
-
-  .gnx-currency {
-    font-size: 1.35rem;
-    font-weight: 700;
-    vertical-align: top;
-    margin-right: 2px;
-    display: inline-block;
-    margin-top: 6px;
-  }
-
-  .gnx-period {
-    font-size: 0.95rem;
-    font-weight: 500;
-    color: #54656f;
-    margin-left: 2px;
-  }
-
-  .gnx-billing-note {
-    font-size: 0.86rem;
-    color: #4e5d6c;
-    margin: 0 0 22px;
-  }
-
-  .gnx-billing-note strong {
-    color: #1c2b33;
-  }
-
-  .gnx-btn {
-    display: block;
-    text-align: center;
-    text-decoration: none;
-    font-size: 0.95rem;
-    font-weight: 600;
-    padding: 13px 22px;
-    border-radius: 999px;
-    background-color: #ffffff;
-    color: #1c2b33;
-    border: 1px solid #cbd2d9;
-    transition: background-color 0.2s ease, border-color 0.2s ease;
-    margin-bottom: 14px;
-  }
-
-  .gnx-btn:hover {
-    background-color: #f0f2f5;
-    border-color: #9aa5b1;
-  }
-
-  .gnx-btn-popular {
-    background-color: #0064e0;
-    border-color: #0064e0;
-    color: #ffffff;
-  }
-
-  .gnx-btn-popular:hover {
-    background-color: #0052b8;
-    border-color: #0052b8;
-  }
-
-  .gnx-renewal-note {
-    font-size: 0.78rem;
-    color: #6b7b8c;
-    line-height: 1.45;
-    margin: 0;
-  }
-
-  .gnx-divider {
-    border: none;
-    border-top: 1px solid #e4e6eb;
-    margin: 22px 0;
-  }
-
-  .gnx-features {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .gnx-features li {
-    position: relative;
-    padding-left: 24px;
-    font-size: 0.89rem;
-    color: #344054;
-    line-height: 1.45;
-  }
-
-  .gnx-features li::before {
-    content: "✓";
-    position: absolute;
-    left: 0;
-    top: 0;
-    color: #0064e0;
-    font-weight: 700;
-    font-size: 0.92rem;
-  }
-
-  .gnx-footnote {
-    text-align: center;
-    font-size: 0.8rem;
-    color: #6b7b8c;
-    margin: 34px 0 0;
-  }
-
-  /* Responsive */
-  @media (max-width: 960px) {
-    .gnx-pricing-grid {
-      grid-template-columns: 1fr;
-      max-width: 440px;
-      margin: 0 auto;
-    }
-
-    .gnx-card:not(.gnx-card-popular) .gnx-card-body {
-      padding-top: 32px;
-    }
-  }
-</style>
 
         <!-- =================================================================
              5. SPLIT IMPACT / ACTIONS SECTION
@@ -2177,12 +2181,20 @@
             modal.classList.add("is-open");
             modal.setAttribute("aria-hidden", "false");
             document.body.style.overflow = "hidden";
+
+            if (window.location.hash.toLowerCase() !== "#career") {
+                history.pushState(null, "", "#career");
+            }
         }
 
         function closeModal() {
             modal.classList.remove("is-open");
             modal.setAttribute("aria-hidden", "true");
             document.body.style.overflow = "";
+
+            if (window.location.hash.toLowerCase() === "#career") {
+                history.replaceState(null, "", window.location.pathname + window.location.search);
+            }
         }
 
         document.addEventListener("click", function (e) {
@@ -2206,9 +2218,22 @@
                 closeModal();
             }
         });
+
+        // Open automatically when visiting thegrowthnex.com/#career directly
+        if (window.location.hash.toLowerCase() === "#career") {
+            openModal();
+        }
+
+        // Sync modal with browser Back / Forward buttons
+        window.addEventListener("hashchange", function () {
+            if (window.location.hash.toLowerCase() === "#career") {
+                openModal();
+            } else {
+                closeModal();
+            }
+        });
     })();
 </script>
-
 
 </body>
 </html>
